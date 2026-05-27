@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can-Am Maverick | Off-Road Performance</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #D01010;
+    --red-bright: #FF1F1F;
+    --red-dark: #8B0000;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --white: #F0F0F0;
+    --gray: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== BG BRUSH EFFECT ===== */
+  .brush-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .brush-bg svg {
+    width: 100%; height: 100%;
+    opacity: 0.07;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 0 60px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, transparent 100%);
+    border-bottom: 1px solid rgba(208, 16, 16, 0.3);
+  }
+
+  .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+
+  .logo span { color: var(--red-bright); }
+
+  nav { display: flex; gap: 40px; }
+  nav a {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 600;
+  }
+  nav a:hover { color: var(--red-bright); }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 40px 60px;
+    overflow: hidden;
+  }
+
+  .hero-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(208,16,16,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 120% 80% at 80% 80%, rgba(139,0,0,0.12) 0%, transparent 60%);
+    z-index: -1;
+  }
+
+  /* diagonal brush strokes */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -200px;
+    width: 800px; height: 300px;
+    background: var(--red-dark);
+    transform: rotate(-12deg);
+    opacity: 0.12;
+    filter: blur(2px);
+    z-index: -1;
+    clip-path: polygon(0 30%, 100% 0%, 100% 70%, 0% 100%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 50px; right: -100px;
+    width: 600px; height: 200px;
+    background: var(--red);
+    transform: rotate(-12deg);
+    opacity: 0.1;
+    z-index: -1;
+    clip-path: polygon(5% 0%, 100% 20%, 95% 100%, 0% 80%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 6px;
+    color: var(--red-bright);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 15vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-shadow: 0 0 80px rgba(208,16,16,0.4);
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title .accent { color: var(--red-bright); }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: rgba(240,240,240,0.5);
+    margin: 10px 0 30px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: rgba(240,240,240,0.7);
+    max-width: 500px;
+    line-height: 1.6;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-scroll {
+    margin-top: 60px;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    color: var(--red-bright);
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--red-bright), transparent);
+    animation: pulse 2s infinite;
+  }
+
+  /* brushstroke decorations */
+  .brush-deco {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* ===== TABS SECTION ===== */
+  .models-section {
+    position: relative;
+    z-index: 5;
+    padding: 0 0 100px;
+  }
+
+  .tabs-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(208,16,16,0.2);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    position: relative;
+    padding: 22px 40px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s;
+    white-space: nowrap;
+    font-weight: 700;
+  }
+
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; right: 50%;
+    height: 3px;
+    background: var(--red-bright);
+    transition: left 0.3s, right 0.3s;
+  }
+
+  .tab-btn:hover { color: var(--white); }
+
+  .tab-btn.active {
+    color: var(--white);
+  }
+
+  .tab-btn.active::after {
+    left: 0; right: 0;
+  }
+
+  /* ===== MODEL PANEL ===== */
+  .tab-panel {
+    display: none;
+    animation: panelFadeIn 0.5s ease;
+  }
+
+  .tab-panel.active { display: block; }
+
+  @keyframes panelFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== MODEL HERO ===== */
+  .model-hero {
+    position: relative;
+    min-height: 70vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .model-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  /* multiple diagonal brushstroke overlays */
+  .model-hero-bg::before {
+    content: '';
+    position: absolute;
+    top: -50px; left: -100px;
+    width: 110%; height: 200px;
+    background: var(--red-dark);
+    transform: rotate(-8deg);
+    opacity: 0.25;
+    filter: blur(1px);
+  }
+
+  .model-hero-bg::after {
+    content: '';
+    position: absolute;
+    bottom: 30px; right: -50px;
+    width: 80%; height: 150px;
+    background: var(--red);
+    transform: rotate(-8deg);
+    opacity: 0.15;
+    filter: blur(2px);
+  }
+
+  .bg-brush-1 {
+    position: absolute;
+    top: 40%; left: 20%;
+    width: 70%; height: 120px;
+    background: var(--red-dark);
+    transform: rotate(-8deg);
+    opacity: 0.1;
+    filter: blur(3px);
+    clip-path: polygon(2% 0%, 100% 10%, 98% 100%, 0% 90%);
+  }
+
+  .model-info {
+    position: relative;
+    z-index: 5;
+    padding: 80px 60px 80px 80px;
+  }
+
+  .model-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .badge-line {
+    width: 40px;
+    height: 2px;
+    background: var(--red-bright);
+  }
+
+  .badge-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--red-bright);
+    text-transform: uppercase;
+  }
+
+  .model-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 1;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-shadow: 2px 2px 30px rgba(208,16,16,0.3);
+    margin-bottom: 16px;
+  }
+
+  .model-tagline {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: rgba(240,240,240,0.65);
+    line-height: 1.6;
+    max-width: 420px;
+    margin-bottom: 30px;
+  }
+
+  .model-price {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--red-bright);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .model-price-label {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 16px 48px;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .cta-btn:hover {
+    background: var(--red-bright);
+    transform: translateX(4px);
+  }
+
+  .model-image-wrap {
+    position: relative;
+    z-index: 5;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .model-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(1.1) contrast(1.05);
+    transition: transform 0.6s ease;
+  }
+
+  .model-image-wrap:hover img {
+    transform: scale(1.04);
+  }
+
+  /* red overlay on image */
+  .model-image-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(10,10,10,0.6) 0%, transparent 50%, rgba(139,0,0,0.2) 100%);
+    z-index: 1;
+  }
+
+  /* ===== QUICK STATS ===== */
+  .quick-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(208,16,16,0.2);
+    border-bottom: 1px solid rgba(208,16,16,0.2);
+  }
+
+  .stat-item {
+    padding: 40px 30px;
+    text-align: center;
+    border-right: 1px solid rgba(208,16,16,0.15);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(208,16,16,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .stat-item:hover::before { opacity: 1; }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--red-bright);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+
+  .stat-unit {
+    font-size: 1rem;
+    color: var(--gray);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  /* ===== SPECS GRID ===== */
+  .specs-section {
+    padding: 80px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .specs-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: -200px;
+    width: 900px; height: 300px;
+    background: var(--red-dark);
+    transform: rotate(-10deg);
+    opacity: 0.06;
+    z-index: 0;
+  }
+
+  .section-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 5px;
+    color: var(--red-bright);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 3px;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--red-bright);
+    margin-top: 12px;
+  }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(208,16,16,0.15);
+    border: 1px solid rgba(208,16,16,0.15);
+    position: relative;
+    z-index: 1;
+  }
+
+  .spec-card {
+    background: rgba(17,17,17,0.97);
+    padding: 28px 30px;
+    transition: background 0.3s;
+  }
+
+  .spec-card:hover {
+    background: rgba(30,10,10,0.97);
+  }
+
+  .spec-icon {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+
+  .spec-name {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .spec-value {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+  }
+
+  /* ===== FEATURES ===== */
+  .features-section {
+    padding: 80px 80px;
+    background: rgba(15,5,5,0.8);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .features-section::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -150px;
+    width: 700px; height: 250px;
+    background: var(--red-dark);
+    transform: rotate(-10deg);
+    opacity: 0.08;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .feature-card {
+    display: flex;
+    gap: 20px;
+    padding: 28px;
+    border: 1px solid rgba(208,16,16,0.15);
+    background: rgba(20,8,8,0.6);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .feature-card:hover {
+    border-color: rgba(208,16,16,0.5);
+    background: rgba(30,8,8,0.8);
+  }
+
+  .feature-icon-wrap {
+    flex-shrink: 0;
+    width: 48px; height: 48px;
+    background: rgba(208,16,16,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  .feature-content {}
+  .feature-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .feature-desc {
+    font-size: 0.9rem;
+    color: rgba(240,240,240,0.6);
+    line-height: 1.5;
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery-section {
+    padding: 80px 80px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 300px 300px;
+    gap: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .gallery-item:first-child {
+    grid-row: span 2;
+  }
+
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease, filter 0.3s;
+    filter: saturate(1.1);
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.06);
+    filter: saturate(1.3) brightness(1.05);
+  }
+
+  .gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(208,16,16,0.3) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .gallery-item:hover::after { opacity: 1; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    position: relative;
+    z-index: 5;
+    padding: 60px 80px;
+    border-top: 1px solid rgba(208,16,16,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+  }
+
+  .footer-logo span { color: var(--red-bright); }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ===== DIVIDER ===== */
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(208,16,16,0.4), transparent);
+    margin: 0 80px;
+    width: calc(100% - 160px);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    header { padding: 0 20px; }
+    nav { display: none; }
+    .model-hero { grid-template-columns: 1fr; }
+    .model-image-wrap { height: 50vw; }
+    .model-info { padding: 50px 30px; }
+    .quick-stats { grid-template-columns: repeat(2, 1fr); }
+    .specs-section, .features-section, .gallery-section { padding: 50px 30px; }
+    .specs-grid { grid-template-columns: 1fr 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: span 1; }
+    footer { flex-direction: column; gap: 20px; text-align: center; padding: 40px 30px; }
+    .tab-btn { padding: 16px 24px; font-size: 0.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Fixed brush background -->
+<div class="brush-bg">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-100,200 Q200,100 500,180 Q800,260 1100,150 Q1300,80 1600,200" stroke="#D01010" stroke-width="120" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <path d="M-100,450 Q300,350 600,430 Q900,510 1200,380 Q1400,300 1600,440" stroke="#8B0000" stroke-width="80" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M-100,680 Q200,600 500,660 Q800,720 1100,610 Q1350,530 1600,680" stroke="#D01010" stroke-width="100" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M200,50 Q400,150 300,300 Q200,450 350,600 Q500,750 400,900" stroke="#FF1F1F" stroke-width="60" fill="none" stroke-linecap="round" opacity="0.3"/>
+  </svg>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="logo">CAN<span>-</span>AM</div>
+  <nav>
+    <a href="#">Modelos</a>
+    <a href="#">Performance</a>
+    <a href="#">Accesorios</a>
+    <a href="#">Dealers</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-gradient"></div>
+  <div class="hero-eyebrow">BRP · Off-Road Side-by-Side · 2025</div>
+  <h1 class="hero-title">MAVERICK<br><span class="accent">SERIES</span></h1>
+  <p class="hero-subtitle">Born for the Wild</p>
+  <p class="hero-tagline">Potencia sin compromiso. Suspensión de nivel élite. Tecnología que domina cualquier terreno.</p>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    DESCUBRE LOS MODELOS
+  </div>
+</section>
+
+<!-- MODELS TABS -->
+<section class="models-section">
+  <div class="tabs-header">
+    <button class="tab-btn active" onclick="switchTab('maverick-r')">Maverick R</button>
+    <button class="tab-btn" onclick="switchTab('maverick-x3')">Maverick X3</button>
+    <button class="tab-btn" onclick="switchTab('maverick-trail')">Maverick Trail</button>
+    <button class="tab-btn" onclick="switchTab('maverick-sport')">Maverick Sport</button>
+  </div>
+
+  <!-- ============================= MAVERICK R ============================= -->
+  <div id="maverick-r" class="tab-panel active">
+    <div class="model-hero">
+      <div class="model-hero-bg">
+        <div class="bg-brush-1"></div>
+      </div>
+      <div class="model-info">
+        <div class="model-badge">
+          <div class="badge-line"></div>
+          <span class="badge-text">Flagship · 2025</span>
+        </div>
+        <h2 class="model-name">MAVERICK<br>R</h2>
+        <p class="model-tagline">El SxS más potente de Can-Am. Motor Rotax de 240 HP, transmisión DCT de 7 velocidades y tecnología Smart-Shox de última generación.</p>
+        <div class="model-price">Desde $35,499</div>
+        <div class="model-price-label">USD · Precio base sugerido</div>
+        <a href="#" class="cta-btn">Configurar ahora</a>
+      </div>
+      <div class="model-image-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/2024_Can-Am_Maverick_R_%284%29.jpg/1280px-2024_Can-Am_Maverick_R_%284%29.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800'"
+             alt="Can-Am Maverick R 2025">
+      </div>
+    </div>
+
+    <div class="quick-stats">
+      <div class="stat-item">
+        <div class="stat-number">240<span class="stat-unit"> HP</span></div>
+        <div class="stat-label">Potencia Máxima</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">25<span class="stat-unit"> in</span></div>
+        <div class="stat-label">Viaje de Suspensión</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">7<span class="stat-unit"> vel</span></div>
+        <div class="stat-label">Transmisión DCT</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">77<span class="stat-unit"> in</span></div>
+        <div class="stat-label">Ancho Total</div>
+      </div>
+    </div>
+
+    <div class="specs-section">
+      <div class="section-label">Especificaciones técnicas</div>
+      <h3 class="section-title">RENDIMIENTO ABSOLUTO</h3>
+      <div class="specs-grid">
+        <div class="spec-card">
+          <div class="spec-icon">⚙️</div>
+          <div class="spec-name">Motor</div>
+          <div class="spec-value">Rotax® ACE 999 cc Turbo Triple-Cilindro</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">💨</div>
+          <div class="spec-name">Potencia</div>
+          <div class="spec-value">240 HP — Refrigerado por líquido con intercooler integrado</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🔧</div>
+          <div class="spec-name">Transmisión</div>
+          <div class="spec-value">DCT 7 velocidades con levas de cambio en el volante</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🛞</div>
+          <div class="spec-name">Llantas</div>
+          <div class="spec-value">30 in. ITP Tenacity XNR — Rines flow-formed de 15 in. beadlock</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">📏</div>
+          <div class="spec-name">Suspensión Delantera</div>
+          <div class="spec-value">Double A-arm / 25 in. viaje · FOX 2.5 PODIUM Piggyback QS3</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">📐</div>
+          <div class="spec-name">Suspensión Trasera</div>
+          <div class="spec-value">4-link trailing arm · Aluminio aeroespacial HD tall knuckle</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">📱</div>
+          <div class="spec-name">Pantalla</div>
+          <div class="spec-value">10.25 in. Touchscreen con navegación y cámara trasera</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🔒</div>
+          <div class="spec-name">Diferencial</div>
+          <div class="spec-value">Smart-Lok™ delantero con modos 2WD / 4WD / 4WD TRAIL</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🏎️</div>
+          <div class="spec-name">Dirección</div>
+          <div class="spec-value">Volante telescópico con controles de infotainment integrados</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-section">
+      <div class="section-label">Características destacadas</div>
+      <h3 class="section-title">TECNOLOGÍA DE ÉLITE</h3>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🦊</div>
+          <div class="feature-content">
+            <div class="feature-name">Smart-Shox FOX QS3</div>
+            <div class="feature-desc">Amortiguadores FOX con tecnología Live Valve Gen 3 y ajuste electrónico. Control de compresión y rebote en 17 milisegundos para máxima precisión.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">📡</div>
+          <div class="feature-content">
+            <div class="feature-name">Infotainment 10.25"</div>
+            <div class="feature-desc">Pantalla táctil de alta resolución con GPS integrado, cámara trasera, conectividad y controles de vehículo en tiempo real.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🔋</div>
+          <div class="feature-content">
+            <div class="feature-name">Arnés de 4 puntos</div>
+            <div class="feature-desc">Sistema de seguridad de 4 puntos con almohadillas de hombro para la máxima protección en terrenos extremos.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">💡</div>
+          <div class="feature-content">
+            <div class="feature-name">LED Premium</div>
+            <div class="feature-desc">Faros LED de alto rendimiento con firma luminosa Can-Am. Visibilidad nocturna excepcional sin comprometer el estilo.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🛡️</div>
+          <div class="feature-content">
+            <div class="feature-name">Skid Plate Completo</div>
+            <div class="feature-desc">Protección integral de la parte inferior del vehículo con placa deslizante de alta resistencia para atacar cualquier obstáculo.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🏆</div>
+          <div class="feature-content">
+            <div class="feature-name">Disponible en MAX</div>
+            <div class="feature-desc">Versión de 4 plazas para compartir la adrenalina. El Maverick R MAX trae toda la potencia con capacidad para familia o grupo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================= MAVERICK X3 ============================= -->
+  <div id="maverick-x3" class="tab-panel">
+    <div class="model-hero">
+      <div class="model-hero-bg">
+        <div class="bg-brush-1"></div>
+      </div>
+      <div class="model-info">
+        <div class="model-badge">
+          <div class="badge-line"></div>
+          <span class="badge-text">Leyenda del Desierto · 2025</span>
+        </div>
+        <h2 class="model-name">MAVERICK<br>X3</h2>
+        <p class="model-tagline">El icónico rey de las dunas. Con hasta 200 HP y 22 pulgadas de recorrido de suspensión, el X3 es la referencia del off-road deportivo.</p>
+        <div class="model-price">Desde $19,999</div>
+        <div class="model-price-label">USD · Precio base sugerido</div>
+        <a href="#" class="cta-btn">Explorar modelos</a>
+      </div>
+      <div class="model-image-wrap">
+        <img src="https://images.unsplash.com/photo-1547245324-d777c6f05e80?w=900&q=80"
+             onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800'"
+             alt="Can-Am Maverick X3">
+      </div>
+    </div>
+
+    <div class="quick-stats">
+      <div class="stat-item">
+        <div class="stat-number">200<span class="stat-unit"> HP</span></div>
+        <div class="stat-label">Potencia Máxima</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">22<span class="stat-unit"> in</span></div>
+        <div class="stat-label">Viaje de Suspensión</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">80<span class="stat-unit"> mph</span></div>
+        <div class="stat-label">Velocidad Máxima</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">72<span class="stat-unit"> in</span></div>
+        <div class="stat-label">Ancho Total</div>
+      </div>
+    </div>
+
+    <div class="specs-section">
+      <div class="section-label">Especificaciones técnicas</div>
+      <h3 class="section-title">REY DEL DESIERTO</h3>
+      <div class="specs-grid">
+        <div class="spec-card">
+          <div class="spec-icon">⚙️</div>
+          <div class="spec-name">Motor</div>
+          <div class="spec-value">Rotax® ACE 900 cc Turbo Triple-Cilindro, refrigerado por líquido</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">💨</div>
+          <div class="spec-name">Potencia</div>
+          <div class="spec-value">Hasta 200 HP (Turbo RR) / 135 HP (RS Turbo base)</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🔧</div>
+          <div class="spec-name">Transmisión</div>
+          <div class="spec-value">pDrive CVT QRS-X con alta circulación de aire (L/H/N/R/P)</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🛞</div>
+          <div class="spec-name">Llantas</div>
+          <div class="spec-value">XPS Trac Force 32x10x15 in. en rines beadlock de aluminio</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">📏</div>
+          <div class="spec-name">Suspensión Delantera</div>
+          <div class="spec-value">Doble A-arm Trophy Truck / 22 in. · FOX 2.5 PODIUM RC2</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">📐</div>
+          <div class="spec-name">Suspensión Trasera</div>
+          <div class="spec-value">4-link TTX con sway bar / 22 in. · FOX 3.0 PODIUM RC2</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">📱</div>
+          <div class="spec-name">Pantalla</div>
+          <div class="spec-value">4.5 in. o 7.6 in. display digital con teclado (según trim)</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🔒</div>
+          <div class="spec-name">Diferencial</div>
+          <div class="spec-value">Smart-Lok™ exclusivo — 2WD / 4WD / 4WD TRAIL ACTIV</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🏗️</div>
+          <div class="spec-name">Chasis</div>
+          <div class="spec-value">Acero de doble fase 980 — Bastidor ultraligero de alta eficiencia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-section">
+      <div class="section-label">Características destacadas</div>
+      <h3 class="section-title">MÚLTIPLES VERSIONES</h3>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🌊</div>
+          <div class="feature-content">
+            <div class="feature-name">X MR — Conquista el Lodo</div>
+            <div class="feature-desc">Toma de aire elevada, snorkel de CVT y diferencial Smart-Lok con modo MUD. Llantas ITP Cryptid de 30 in. para el barro más profundo.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🏁</div>
+          <div class="feature-content">
+            <div class="feature-name">X RS — Grip Total</div>
+            <div class="feature-desc">Suspensión Trophy Truck de 72 in. con brazos arqueados. Diseñado para las pistas más exigentes con máximo control lateral.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🔄</div>
+          <div class="feature-content">
+            <div class="feature-name">pDrive CVT</div>
+            <div class="feature-desc">Embrague revolucionario con rodillos en lugar de deslizadores. 30% más amplitud de cambio para transiciones más rápidas y suaves.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">⚡</div>
+          <div class="feature-content">
+            <div class="feature-name">Smart-Shox Semi-Activo</div>
+            <div class="feature-desc">3 modos: Comfort, Sport y Sport+. Ajuste automático de compresión y rebote en 0.017 segundos según el terreno.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">👨‍👩‍👧‍👦</div>
+          <div class="feature-content">
+            <div class="feature-name">Versión MAX — 4 Plazas</div>
+            <div class="feature-desc">El Maverick X3 MAX permite compartir la aventura. Misma potencia y tecnología, con espacio para cuatro aventureros.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🎯</div>
+          <div class="feature-content">
+            <div class="feature-name">Personalización Total</div>
+            <div class="feature-desc">Amplia gama de accesorios OEM: luces LED, winchs, audio, protecciones. Adapta tu X3 a cualquier estilo de aventura.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================= MAVERICK TRAIL ============================= -->
+  <div id="maverick-trail" class="tab-panel">
+    <div class="model-hero">
+      <div class="model-hero-bg">
+        <div class="bg-brush-1"></div>
+      </div>
+      <div class="model-info">
+        <div class="model-badge">
+          <div class="badge-line"></div>
+          <span class="badge-text">Aventura en Sendero · 2025</span>
+        </div>
+        <h2 class="model-name">MAVERICK<br>TRAIL</h2>
+        <p class="model-tagline">Estrecho para los senderos más angostos, poderoso para los más exigentes. El Trail es tu pase todo-acceso al mundo off-road.</p>
+        <div class="model-price">Desde $14,999</div>
+        <div class="model-price-label">USD · Precio base sugerido</div>
+        <a href="#" class="cta-btn">Ver detalles</a>
+      </div>
+      <div class="model-image-wrap">
+        <img src="https://images.unsplash.com/photo-1524066264939-7e4dcc2a1092?w=900&q=80"
+             onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800'"
+             alt="Can-Am Maverick Trail">
+      </div>
+    </div>
+
+    <div class="quick-stats">
+      <div class="stat-item">
+        <div class="stat-number">100<span class="stat-unit"> HP</span></div>
+        <div class="stat-label">Potencia Máxima</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">50<span class="stat-unit"> in</span></div>
+        <div class="stat-label">Ancho Mínimo</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10<span class="stat-unit"> in</span></div>
+        <div class="stat-label">Viaje Suspensión</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">1000<span class="stat-unit"> cc</span></div>
+        <div class="stat-label">Cilindrada</div>
+      </div>
+    </div>
+
+    <div class="specs-section">
+      <div class="section-label">Especificaciones técnicas</div>
+      <h3 class="section-title">PARA EL SENDERO</h3>
+      <div class="specs-grid">
+        <div class="spec-card">
+          <div class="spec-icon">⚙️</div>
+          <div class="spec-name">Motor</div>
+          <div class="spec-value">Rotax® ACE 1000 cc Triple-Cilindro de alto rendimiento</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">💨</div>
+          <div class="spec-name">Potencia</div>
+          <div class="spec-value">100 HP · Ideal para senderos técnicos y uso recreativo</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🔧</div>
+          <div class="spec-name">Transmisión</div>
+          <div class="spec-value">CVT con modos L/H/N/R/P y tracción inteligente</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">📏</div>
+          <div class="spec-name">Suspensión</div>
+          <div class="spec-value">Doble A-arm / 10 in. viaje · Amortiguadores Fox Podium</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">📐</div>
+          <div class="spec-name">Ancho del vehículo</div>
+          <div class="spec-value">50 in. — Acceso a la mayoría de senderos certificados</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🏔️</div>
+          <div class="spec-name">Despeje del suelo</div>
+          <div class="spec-value">12 in. (30.5 cm) de altura libre al suelo</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🛡️</div>
+          <div class="spec-name">Protección</div>
+          <div class="spec-value">Skid plate de acero, parachoques delantero y ganchos de remolque</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🔒</div>
+          <div class="spec-name">Tracción</div>
+          <div class="spec-value">Visco-Lok QE diferencial delantero automático bloqueante</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">⚖️</div>
+          <div class="spec-name">Peso aproximado</div>
+          <div class="spec-value">~1,250 lb — Ágil y maniobrable en cualquier senda</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-section">
+      <div class="section-label">Características destacadas</div>
+      <h3 class="section-title">ACCESO TOTAL</h3>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🌲</div>
+          <div class="feature-content">
+            <div class="feature-name">Acceso a Más Senderos</div>
+            <div class="feature-desc">Con solo 50 pulgadas de ancho, el Maverick Trail tiene acceso a casi todos los senderos regulados en Norteamérica. Más aventuras, menos restricciones.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🎮</div>
+          <div class="feature-content">
+            <div class="feature-name">Dirección DPS</div>
+            <div class="feature-desc">Dirección de potencia dinámica (DPS) que se adapta a la velocidad para un manejo intuitivo tanto en baja como en alta velocidad.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🚀</div>
+          <div class="feature-content">
+            <div class="feature-name">Motor ACE 1000</div>
+            <div class="feature-desc">100 HP de potencia real en un paquete compacto. Torque instantáneo para escalar, cruzar ríos y conquistar obstáculos técnicos.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🔑</div>
+          <div class="feature-content">
+            <div class="feature-name">Sistema Anti-robo D.E.S.S.</div>
+            <div class="feature-desc">Sistema de seguridad digital codificado por RF. Tu vehículo solo arranca con tu llave — protección total en cada aventura.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">📦</div>
+          <div class="feature-content">
+            <div class="feature-name">Sistema LinQ™</div>
+            <div class="feature-desc">Sistema de anclaje rápido para accesorios y equipaje. Conecta y desconecta bolsas, enfriadores y cajas en segundos, sin herramientas.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">💡</div>
+          <div class="feature-content">
+            <div class="feature-name">Faros LED Estándar</div>
+            <div class="feature-desc">Iluminación LED de alta eficiencia para aventuras de día y noche. Visibilidad superior en senderos oscuros y terrenos irregulares.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================= MAVERICK SPORT ============================= -->
+  <div id="maverick-sport" class="tab-panel">
+    <div class="model-hero">
+      <div class="model-hero-bg">
+        <div class="bg-brush-1"></div>
+      </div>
+      <div class="model-info">
+        <div class="model-badge">
+          <div class="badge-line"></div>
+          <span class="badge-text">Performance Accesible · 2025</span>
+        </div>
+        <h2 class="model-name">MAVERICK<br>SPORT</h2>
+        <p class="model-tagline">El punto de entrada perfecto al mundo Can-Am. Rendimiento deportivo, manejo dinámico y tecnología de confianza a un precio competitivo.</p>
+        <div class="model-price">Desde $16,499</div>
+        <div class="model-price-label">USD · Precio base sugerido</div>
+        <a href="#" class="cta-btn">Conocer más</a>
+      </div>
+      <div class="model-image-wrap">
+        <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=900&q=80"
+             onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800'"
+             alt="Can-Am Maverick Sport">
+      </div>
+    </div>
+
+    <div class="quick-stats">
+      <div class="stat-item">
+        <div class="stat-number">100<span class="stat-unit"> HP</span></div>
+        <div class="stat-label">Potencia</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">16<span class="stat-unit"> in</span></div>
+        <div class="stat-label">Viaje Suspensión</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">64<span class="stat-unit"> in</span></div>
+        <div class="stat-label">Ancho</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">976<span class="stat-unit"> cc</span></div>
+        <div class="stat-label">Cilindrada</div>
+      </div>
+    </div>
+
+    <div class="specs-section">
+      <div class="section-label">Especificaciones técnicas</div>
+      <h3 class="section-title">DEPORTIVO Y CONFIABLE</h3>
+      <div class="specs-grid">
+        <div class="spec-card">
+          <div class="spec-icon">⚙️</div>
+          <div class="spec-name">Motor</div>
+          <div class="spec-value">Rotax® ACE 976 cc Bicilíndrico en paralelo, refrigerado por líquido</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">💨</div>
+          <div class="spec-name">Potencia</div>
+          <div class="spec-value">100 HP con torque abundante para terrenos variados</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🔧</div>
+          <div class="spec-name">Transmisión</div>
+          <div class="spec-value">CVT con selección de modos L/H/N/R/P automática</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">📏</div>
+          <div class="spec-name">Suspensión Delantera</div>
+          <div class="spec-value">Doble A-arm / 16 in. viaje · Amortiguadores ajustables</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">📐</div>
+          <div class="spec-name">Suspensión Trasera</div>
+          <div class="spec-value">Trailing arm / 16 in. viaje con sway bar estándar</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🏔️</div>
+          <div class="spec-name">Despeje del suelo</div>
+          <div class="spec-value">14 in. (35.5 cm) para mayor versatilidad en terrenos mixtos</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🛞</div>
+          <div class="spec-name">Llantas</div>
+          <div class="spec-value">Llantas ITP all-terrain de 27 in. con rines de aluminio fundido</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🔒</div>
+          <div class="spec-name">Tracción</div>
+          <div class="spec-value">Visco-Lok QE diferencial delantero con modos 2WD y 4WD</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🎯</div>
+          <div class="spec-name">Frenos</div>
+          <div class="spec-value">Discos hidráulicos duales delanteros y traseros con pinzas de pistón doble</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-section">
+      <div class="section-label">Características destacadas</div>
+      <h3 class="section-title">LISTO PARA RODAR</h3>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🎯</div>
+          <div class="feature-content">
+            <div class="feature-name">Manejo Preciso y Ágil</div>
+            <div class="feature-desc">El Maverick Sport de 64 in. ofrece un balance perfecto entre estabilidad y agilidad en terrenos mixtos, rocas y lodo moderado.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">💰</div>
+          <div class="feature-content">
+            <div class="feature-name">Mejor Relación Valor-Performance</div>
+            <div class="feature-desc">Tecnología Can-Am de primera línea con un precio accesible. El Sport es la puerta de entrada ideal a la familia Maverick.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🔧</div>
+          <div class="feature-content">
+            <div class="feature-name">Fácil Mantenimiento</div>
+            <div class="feature-desc">Diseñado para minimizar el tiempo en el taller y maximizar el tiempo en la pista. Acceso sencillo a componentes clave del motor.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🌐</div>
+          <div class="feature-content">
+            <div class="feature-name">Versión DPS Disponible</div>
+            <div class="feature-desc">Dirección de potencia dinámica disponible como upgrade. Menos esfuerzo en el volante, más control en terrenos técnicos.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🏕️</div>
+          <div class="feature-content">
+            <div class="feature-name">Ideal para Aventura Familiar</div>
+            <div class="feature-desc">Diseño de 2 plazas cómodo y accesible. Perfecto para parejas y exploradores que quieren salir del asfalto sin complicaciones.</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🔌</div>
+          <div class="feature-content">
+            <div class="feature-name">Salida DC Integrada</div>
+            <div class="feature-desc">Carga tus dispositivos en pista con la salida de corriente continua de 10A integrada. Conectado incluso en los lugares más remotos.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">CAN<span>-AM</span> · MAVERICK</div>
+  <div class="footer-copy">© 2025 BRP Inc. Todos los derechos reservados. Los precios y especificaciones están sujetos a cambio sin previo aviso.</div>
+</footer>
+
+<script>
+  function switchTab(id) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    // scroll to tabs
+    document.querySelector('.models-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Subtle parallax on hero
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const hero = document.querySelector('.hero');
+    if (hero) hero.style.transform = `translateY(${y * 0.3}px)`;
+  });
+</script>
+</body>
+</html>
